@@ -1,103 +1,123 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+
+export default function FrontPage() {
+  const router = useRouter();
+  const [role, setRole] = useState("");
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const id = "google-font-montserrat";
+    if (!document.getElementById(id)) {
+      const link = document.createElement("link");
+      link.id = id;
+      link.rel = "stylesheet";
+      link.href = "https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap";
+      document.head.appendChild(link);
+    }
+  }, []);
+
+  const handleLogin = () => {
+    if (!role) return;
+    router.push(`/login/${role}`);
+  };
+
+  const handleSignUp = () => {
+    if (!role) return;
+    const roleToPath: Record<string, string> = {
+      classrep: "classrep",
+      student: "student",
+      lecturer: "lecturer",
+      admin: "admin",
+    };
+    const segment = roleToPath[role as string] ?? role;
+    router.push(`/signup/${encodeURIComponent(segment)}`);
+  };
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main className="relative min-h-screen flex items-center justify-center px-6 py-12 overflow-hidden" style={{ fontFamily: "Montserrat, sans-serif" }}>
+      <div className="absolute inset-0 -z-10 animate-hero-gradient" />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      <div className="absolute -left-24 top-10 w-56 h-56 bg-[#5b0f1a] rounded-full opacity-20 blur-3xl animate-orb float-slow" />
+      <div className="absolute right-10 bottom-20 w-72 h-72 bg-[#2b1064] rounded-full opacity-20 blur-3xl animate-orb float-slower" />
+
+      <section className="relative z-10 w-full max-w-2xl p-10 rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 shadow-2xl transform transition hover:scale-[1.01]">
+        <div className="flex items-center gap-4">
+          <img src="/babcock logo.jpg" alt="Babcock" className="w-20 h-20 object-contain rounded-full border border-white/10" />
+          <div>
+            <h1 className="text-3xl md:text-4xl font-extrabold text-white">Automated Timetable Generator</h1>
+            <p className="mt-1 text-gray-300">Fast, fair and reliable timetabling for Babcock University</p>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          <div>
+            <label className="block text-sm text-gray-200 mb-2">Select your role</label>
+            <div className="relative">
+              <select value={role} onChange={(e) => setRole(e.target.value)} className="w-full rounded-lg p-3 bg-transparent border border-white/10 text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#b71c1c]">
+                <option value="">Choose role...</option>
+                <option value="admin">Admin</option>
+                <option value="lecturer">Lecturer</option>
+                <option value="student">Student</option>
+                <option value="classrep">Class Rep</option>
+              </select>
+              <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center">
+                <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+              </div>
+            </div>
+
+            <div className="mt-4 flex gap-3">
+              <button disabled={!role} onClick={handleLogin} className="flex-1 px-4 py-3 rounded-lg bg-gradient-to-r from-[#b71c1c] to-[#6a1b9a] text-white font-bold disabled:opacity-40">Login</button>
+              <button disabled={!role} onClick={handleSignUp} className="flex-1 px-4 py-3 rounded-lg bg-white/6 text-gray-100 border border-white/10 disabled:opacity-40">Sign Up</button>
+            </div>
+          </div>
+
+          <div className="flex flex-col items-center md:items-end">
+            <div className="w-full md:w-[260px] bg-white/4 p-4 rounded-xl border border-white/6">
+              <h3 className="text-white font-semibold">Why use this?</h3>
+              <ul className="mt-2 text-gray-300 text-sm space-y-2">
+                <li>• Auto-generate conflict-free timetables</li>
+                <li>• Save time for students and staff</li>
+                <li>• Export and share schedules easily</li>
+              </ul>
+            </div>
+            <div className="mt-4 text-sm text-gray-400">Tip: Choose your role before continuing</div>
+          </div>
+        </div>
+      </section>
+
+      <style jsx>{`
+        .animate-hero-gradient {
+          background: linear-gradient(135deg, #5b0f1a 0%, #2b1064 50%, #081229 100%);
+          background-size: 400% 400%;
+          animation: heroGradient 8s ease infinite;
+          position: absolute;
+        }
+        @keyframes heroGradient {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+        .animate-orb { animation: floatOrb 10s ease-in-out infinite; }
+        @keyframes floatOrb { 0%{ transform: translateY(0) } 50%{ transform: translateY(-30px) } 100%{ transform: translateY(0) } }
+        .float-slower { animation-duration: 14s; }
+        .float-slow { animation-duration: 11s; }
+        
+        select {
+          color-scheme: dark;
+        }
+        select option {
+          background: #1a1a2e;
+          color: #fff;
+          padding: 8px;
+        }
+        select option:hover {
+          background: #b71c1c;
+        }
+      `}</style>
+    </main>
   );
 }
+                    
